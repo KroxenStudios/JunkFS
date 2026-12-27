@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JunkFS 1.0 | Release 01.02.2027</title>
+<style>
+:root{--nacht:#0b1118;--blech:#121b25;--linie:#263546;--hell:#e8eef4;--matt:#8b9db0;--bernstein:#ffb52e;--gruen:#4ee08a;--mag:#ff6ad5}
+*{box-sizing:border-box;margin:0}
+body{background:var(--nacht) repeating-linear-gradient(90deg,transparent 0 79px,#ffffff07 79px 80px);color:var(--hell);font:16px/1.55 "Segoe UI",system-ui,sans-serif;padding:0 clamp(14px,4vw,40px) 60px}
+.hülle{max-width:980px;margin-inline:auto}
+.mono,h2,.code,dt{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.kopf{display:flex;justify-content:flex-end;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--linie);font-size:13px;color:var(--matt)}
+.kopf{align-items:center}
+.kopf img{vertical-align:middle}
+.kopf .marke{margin-left:16px}
+.kopf a{color:var(--bernstein)}
+.anzeige{margin-top:34px;background:var(--blech);border:1px solid var(--linie);border-radius:6px;overflow:hidden}
+.schraffur{height:9px;background:repeating-linear-gradient(-45deg,var(--bernstein) 0 11px,#15120a 11px 22px)}
+.mitte{padding:26px clamp(18px,4vw,38px) 30px}
+h1{font-size:clamp(19px,2.6vw,24px);font-weight:400;color:var(--matt)}
+.datum{font:700 clamp(50px,13.5vw,138px)/1.02 "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;margin:14px 0 4px;white-space:nowrap}
+.datum i{font-style:normal;color:var(--bernstein)}
+.lampen{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:20px}
+.lampe{border:2px solid currentColor;border-radius:4px;padding:11px 16px 12px}
+.lampe small{display:block;font-size:11px;color:var(--matt)}
+.lampe strong{font-size:clamp(20px,4vw,30px);line-height:1.25}
+#status{color:var(--bernstein);box-shadow:inset 0 0 26px #ffb52e2b}
+#status.da{color:var(--gruen);box-shadow:inset 0 0 26px #4ee08a33}
+#rest{color:var(--hell);border-color:var(--linie)}
+h2{font-size:14px;color:var(--mag);margin:52px 0 6px;font-weight:600}
+.lead{color:var(--matt);max-width:62ch;margin-bottom:18px}
+.tafeln{columns:2 340px;column-gap:16px}
+.tafel{break-inside:avoid;background:var(--blech);border:1px solid var(--linie);border-radius:6px;margin-bottom:16px;padding:16px 18px 10px}
+.tafel h3{display:flex;gap:10px;align-items:baseline;font-size:18px;margin-bottom:8px}
+.code{font-size:12px;color:var(--nacht);background:var(--matt);border-radius:2px;padding:1px 6px}
+ul{list-style:none;padding:0}
+li{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-top:1px dashed var(--linie)}
+li span:first-child{flex:none;max-width:62%}
+li::after{content:attr(data-w);order:3;font:12px "Cascadia Mono",Consolas,monospace;color:var(--gruen);text-align:right}
+li::before{content:"";order:2;flex:1;min-width:14px;border-bottom:2px dotted var(--linie)}
+li span{order:1}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 22px;border-top:1px solid var(--linie);padding-top:16px}
+dt{font-size:12px;color:var(--matt);padding-top:3px}
+footer{margin-top:44px;font-size:12px;color:var(--matt)}
+@media(max-width:560px){.lampen{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="hülle">
+
+<header class="kopf mono"><span><a href="en.html" hreflang="en">EN</a> · <a href="https://kroxenstudios.github.io/about"><img src="kroxenstudios.png" alt="KroxenStudios" width="146" height="14"></a> · Flight Info · <span id="zulu">--:--Z</span><img class="marke" src="junkfs.svg" alt="JunkFS" width="102" height="24"></span></header>
+
+<main>
+<section class="anzeige">
+  <div class="schraffur"></div>
+  <div class="mitte">
+    <h1>Flugsimulator für schwache PCs. Version 1.0 startet am</h1>
+    <p class="datum">01<i>.</i>02<i>.</i>2027</p>
+    <div class="lampen mono">
+      <div class="lampe" id="status" role="status"><small>Status</small><strong id="wort">Noch nicht released</strong></div>
+      <div class="lampe" id="rest"><small>Bis Release</small><strong id="tage">--</strong></div>
+    </div>
+  </div>
+</section>
+
+<h2>Was ist das</h2>
+<p class="lead">Linienflugzeuge, Buschflieger und Zeug aus Schrott, über echtem Gelände fast überall auf der Welt. Läuft im Browser oder als Programm für Windows.</p>
+
+<h2>Feature-Checkliste</h2>
+<p class="lead">Aufgebaut wie im Cockpit: links was es gibt, rechts was du damit machst.</p>
+<div class="tafeln">
+
+  <section class="tafel"><h3><span class="code">FLT</span>Fliegen</h3><ul>
+    <li data-w="bis abgestellt"><span>Start kalt und dunkel</span></li>
+    <li data-w="bis zur Landung"><span>Autopilot</span></li>
+    <li data-w="ft, kt, fpm"><span>Instrumente</span></li>
+    <li data-w="Stall möglich"><span>Fly-by-Wire bei Grossen</span></li>
+    <li data-w="ein, aus"><span>Fahrwerk und Klappen</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">WX</span>Welt und Wetter</h3><ul>
+    <li data-w="OSM + Satellit"><span>Echtes Gelände</span></li>
+    <li data-w="zum Durchfliegen"><span>Wolken</span></li>
+    <li data-w="auch am Boden"><span>Wind</span></li>
+    <li data-w="wenn kalt genug"><span>Kondensstreifen</span></li>
+    <li data-w="fliegt mit"><span>KI-Verkehr</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">NAV</span>Route und Aufträge</h3><ul>
+    <li data-w="Start, Ziel, Flieger"><span>Karten-Menü</span></li>
+    <li data-w="auf der Karte"><span>Missionen mit Briefing</span></li>
+    <li data-w="im Flugzeug"><span>VFR-Karte</span></li>
+    <li data-w="IFR"><span>Wegpunkte</span></li>
+    <li data-w="Ansagen"><span>Funk und ATC</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">GND</span>Am Boden</h3><ul>
+    <li data-w="andocken"><span>Jetway</span></li>
+    <li data-w="rückwärts raus"><span>Pushback</span></li>
+    <li data-w="Treibstoff zählt"><span>Tanken</span></li>
+    <li data-w="einladen"><span>Gepäck</span></li>
+    <li data-w="auch im Flug"><span>Im Flugzeug herumlaufen</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">MX</span>Werkstatt</h3><ul>
+    <li data-w="aus Schrott"><span>Flugzeug bauen</span></li>
+    <li data-w="neue Teile"><span>Forschung</span></li>
+    <li data-w="ausbauen"><span>Eigene Plätze</span></li>
+    <li data-w="Rost, Schmutz"><span>Schrott-Look</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">SYS</span>Programm</h3><ul>
+    <li data-w="Feuer, Rauch, Trümmer"><span>Absturz</span></li>
+    <li data-w="mit Assistent"><span>Windows-Installer</span></li>
+    <li data-w="still im Hintergrund"><span>Updates</span></li>
+    <li data-w="GPL-3.0"><span>Offener Code</span></li>
+  </ul></section>
+</div>
+
+<h2>Minimum Equipment</h2>
+<dl>
+  <dt>System</dt><dd>Windows 10 oder 11 (64 Bit) oder aktuelles Chrome, Edge bzw Safari</dd>
+  <dt>Grafik</dt><dd>Chip mit WebGPU</dd>
+  <dt>Netz</dt><dd>nötig für echtes Gelände</dd>
+</dl>
+</main>
+
+<footer class="mono">Stand 27.12.2026 · Funktionsumfang kann sich bis zum Release noch ändern</footer>
+</div>
+
+<script>
+const ziel = Date.UTC(2027, 1, 1), el = id => document.getElementById(id);
+
+(function ticken(){
+  const jetzt = new Date(), heute = Date.UTC(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate());
+  const offen = Math.round((ziel - heute) / 864e5);
+  el("zulu").textContent = jetzt.toISOString().slice(11, 16) + "Z";
+  el("tage").textContent = offen > 1 ? `${offen} Tage` : offen === 1 ? "1 Tag" : offen === 0 ? "Heute" : "Termin vorbei";
+  setTimeout(ticken, 60500 - jetzt.getSeconds() * 1000);
+})();
+
+fetch("https://api.github.com/repos/KroxenStudios/jfs/releases/latest")
+  .then(antwort => antwort.ok ? antwort.json() : null)
+  .then(paket => {
+    if (!(parseInt(paket?.tag_name?.replace(/^\D+/, ""), 10) >= 1)) return;
+    el("status").classList.add("da");
+    el("wort").textContent = "Released";
+    el("rest").hidden = true;
+    document.querySelector(".lampen").style.gridTemplateColumns = "1fr";
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

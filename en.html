@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JunkFS 1.0 | Release 1 Feb 2027</title>
+<style>
+:root{--nacht:#0b1118;--blech:#121b25;--linie:#263546;--hell:#e8eef4;--matt:#8b9db0;--bernstein:#ffb52e;--gruen:#4ee08a;--mag:#ff6ad5}
+*{box-sizing:border-box;margin:0}
+body{background:var(--nacht) repeating-linear-gradient(90deg,transparent 0 79px,#ffffff07 79px 80px);color:var(--hell);font:16px/1.55 "Segoe UI",system-ui,sans-serif;padding:0 clamp(14px,4vw,40px) 60px}
+.hülle{max-width:980px;margin-inline:auto}
+.mono,h2,.code,dt{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.kopf{display:flex;justify-content:flex-end;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--linie);font-size:13px;color:var(--matt)}
+.kopf{align-items:center}
+.kopf img{vertical-align:middle}
+.kopf .marke{margin-left:16px}
+.kopf a{color:var(--bernstein)}
+.anzeige{margin-top:34px;background:var(--blech);border:1px solid var(--linie);border-radius:6px;overflow:hidden}
+.schraffur{height:9px;background:repeating-linear-gradient(-45deg,var(--bernstein) 0 11px,#15120a 11px 22px)}
+.mitte{padding:26px clamp(18px,4vw,38px) 30px}
+h1{font-size:clamp(19px,2.6vw,24px);font-weight:400;color:var(--matt)}
+.datum{font:700 clamp(50px,13.5vw,138px)/1.02 "Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;margin:14px 0 4px;white-space:nowrap}
+.datum i{font-style:normal;color:var(--bernstein)}
+.lampen{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:20px}
+.lampe{border:2px solid currentColor;border-radius:4px;padding:11px 16px 12px}
+.lampe small{display:block;font-size:11px;color:var(--matt)}
+.lampe strong{font-size:clamp(20px,4vw,30px);line-height:1.25}
+#status{color:var(--bernstein);box-shadow:inset 0 0 26px #ffb52e2b}
+#status.da{color:var(--gruen);box-shadow:inset 0 0 26px #4ee08a33}
+#rest{color:var(--hell);border-color:var(--linie)}
+h2{font-size:14px;color:var(--mag);margin:52px 0 6px;font-weight:600}
+.lead{color:var(--matt);max-width:62ch;margin-bottom:18px}
+.tafeln{columns:2 340px;column-gap:16px}
+.tafel{break-inside:avoid;background:var(--blech);border:1px solid var(--linie);border-radius:6px;margin-bottom:16px;padding:16px 18px 10px}
+.tafel h3{display:flex;gap:10px;align-items:baseline;font-size:18px;margin-bottom:8px}
+.code{font-size:12px;color:var(--nacht);background:var(--matt);border-radius:2px;padding:1px 6px}
+ul{list-style:none;padding:0}
+li{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-top:1px dashed var(--linie)}
+li span:first-child{flex:none;max-width:62%}
+li::after{content:attr(data-w);order:3;font:12px "Cascadia Mono",Consolas,monospace;color:var(--gruen);text-align:right}
+li::before{content:"";order:2;flex:1;min-width:14px;border-bottom:2px dotted var(--linie)}
+li span{order:1}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 22px;border-top:1px solid var(--linie);padding-top:16px}
+dt{font-size:12px;color:var(--matt);padding-top:3px}
+footer{margin-top:44px;font-size:12px;color:var(--matt)}
+@media(max-width:560px){.lampen{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="hülle">
+
+<header class="kopf mono"><span><a href="index.html" hreflang="de">DE</a> · <a href="https://kroxenstudios.github.io/about"><img src="kroxenstudios.png" alt="KroxenStudios" width="146" height="14"></a> · Flight Info · <span id="zulu">--:--Z</span><img class="marke" src="junkfs.svg" alt="JunkFS" width="102" height="24"></span></header>
+
+<main>
+<section class="anzeige">
+  <div class="schraffur"></div>
+  <div class="mitte">
+    <h1>A flight simulator for weak PCs. Version 1.0 lands on</h1>
+    <p class="datum">01<i>·</i>FEB<i>·</i>2027</p>
+    <div class="lampen mono">
+      <div class="lampe" id="status" role="status"><small>Status</small><strong id="wort">Not released yet</strong></div>
+      <div class="lampe" id="rest"><small>Time to release</small><strong id="tage">--</strong></div>
+    </div>
+  </div>
+</section>
+
+<h2>What is this</h2>
+<p class="lead">Airliners, bush planes and things made of scrap, over real terrain almost anywhere on earth. Runs in the browser or as a Windows app.</p>
+
+<h2>Feature checklist</h2>
+<p class="lead">Laid out like in the cockpit: what there is on the left, what you do with it on the right.</p>
+<div class="tafeln">
+
+  <section class="tafel"><h3><span class="code">FLT</span>Flying</h3><ul>
+    <li data-w="to shutdown"><span>Cold and dark start</span></li>
+    <li data-w="down to landing"><span>Autopilot</span></li>
+    <li data-w="ft, kt, fpm"><span>Instruments</span></li>
+    <li data-w="can still stall"><span>Fly-by-wire on big ones</span></li>
+    <li data-w="up, down"><span>Gear and flaps</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">WX</span>World and weather</h3><ul>
+    <li data-w="OSM + satellite"><span>Real terrain</span></li>
+    <li data-w="fly right through"><span>Clouds</span></li>
+    <li data-w="on the ground too"><span>Wind</span></li>
+    <li data-w="if cold enough"><span>Contrails</span></li>
+    <li data-w="flies along"><span>AI traffic</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">NAV</span>Routes and jobs</h3><ul>
+    <li data-w="from, to, aircraft"><span>Map menu</span></li>
+    <li data-w="on the map"><span>Missions with briefing</span></li>
+    <li data-w="in the plane"><span>VFR chart</span></li>
+    <li data-w="IFR"><span>Waypoints</span></li>
+    <li data-w="voice calls"><span>Radio and ATC</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">GND</span>On the ground</h3><ul>
+    <li data-w="docks"><span>Jetway</span></li>
+    <li data-w="backs you out"><span>Pushback</span></li>
+    <li data-w="fuel counts"><span>Refuelling</span></li>
+    <li data-w="load it up"><span>Baggage</span></li>
+    <li data-w="even in flight"><span>Walk around the plane</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">MX</span>Workshop</h3><ul>
+    <li data-w="from scrap"><span>Build a plane</span></li>
+    <li data-w="new parts"><span>Research</span></li>
+    <li data-w="expand them"><span>Your own airfields</span></li>
+    <li data-w="rust, grime"><span>Scrap look</span></li>
+  </ul></section>
+
+  <section class="tafel"><h3><span class="code">SYS</span>The app</h3><ul>
+    <li data-w="fire, smoke, debris"><span>Crashes</span></li>
+    <li data-w="with wizard"><span>Windows installer</span></li>
+    <li data-w="quietly in background"><span>Updates</span></li>
+    <li data-w="GPL-3.0"><span>Open source</span></li>
+  </ul></section>
+</div>
+
+<h2>Minimum Equipment</h2>
+<dl>
+  <dt>System</dt><dd>Windows 10 or 11 (64 bit), or a current Chrome, Edge or Safari</dd>
+  <dt>Graphics</dt><dd>a chip with WebGPU</dd>
+  <dt>Network</dt><dd>needed for real terrain</dd>
+</dl>
+</main>
+
+<footer class="mono">As of 27 Dec 2026 · features may still change before release</footer>
+</div>
+
+<script>
+const ziel = Date.UTC(2027, 1, 1), el = id => document.getElementById(id);
+
+(function ticken(){
+  const jetzt = new Date(), heute = Date.UTC(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate());
+  const offen = Math.round((ziel - heute) / 864e5);
+  el("zulu").textContent = jetzt.toISOString().slice(11, 16) + "Z";
+  el("tage").textContent = offen > 1 ? `${offen} days` : offen === 1 ? "1 day" : offen === 0 ? "Today" : "Date passed";
+  setTimeout(ticken, 60500 - jetzt.getSeconds() * 1000);
+})();
+
+fetch("https://api.github.com/repos/KroxenStudios/jfs/releases/latest")
+  .then(antwort => antwort.ok ? antwort.json() : null)
+  .then(paket => {
+    if (!(parseInt(paket?.tag_name?.replace(/^\D+/, ""), 10) >= 1)) return;
+    el("status").classList.add("da");
+    el("wort").textContent = "Released";
+    el("rest").hidden = true;
+    document.querySelector(".lampen").style.gridTemplateColumns = "1fr";
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
