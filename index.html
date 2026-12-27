@@ -10,10 +10,9 @@
 body{background:var(--nacht) repeating-linear-gradient(90deg,transparent 0 79px,#ffffff07 79px 80px);color:var(--hell);font:16px/1.55 "Segoe UI",system-ui,sans-serif;padding:0 clamp(14px,4vw,40px) 60px}
 .hülle{max-width:980px;margin-inline:auto}
 .mono,h2,.code,dt{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
-.kopf{display:flex;justify-content:flex-end;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--linie);font-size:13px;color:var(--matt)}
+.kopf{display:flex;justify-content:space-between;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--linie);font-size:13px;color:var(--matt)}
 .kopf{align-items:center}
 .kopf img{vertical-align:middle}
-.kopf .marke{margin-left:16px}
 .kopf a{color:var(--bernstein)}
 .anzeige{margin-top:34px;background:var(--blech);border:1px solid var(--linie);border-radius:6px;overflow:hidden}
 .schraffur{height:9px;background:repeating-linear-gradient(-45deg,var(--bernstein) 0 11px,#15120a 11px 22px)}
@@ -47,9 +46,10 @@ footer{margin-top:44px;font-size:12px;color:var(--matt)}
 </style>
 </head>
 <body>
+<header class="kopf mono"><img class="marke" src="junkfs.svg" alt="JunkFS" width="102" height="24"><span><a href="en.html" hreflang="en">EN</a> · Flight Info · <span id="zulu">--:--Z</span> · <a href="https://kroxenstudios.github.io/about"><img src="kroxenstudios.png" alt="KroxenStudios" width="146" height="14"></a></span></header>
 <div class="hülle">
 
-<header class="kopf mono"><span><a href="en.html" hreflang="en">EN</a> · <a href="https://kroxenstudios.github.io/about"><img src="kroxenstudios.png" alt="KroxenStudios" width="146" height="14"></a> · Flight Info · <span id="zulu">--:--Z</span><img class="marke" src="junkfs.svg" alt="JunkFS" width="102" height="24"></span></header>
+
 
 <main>
 <section class="anzeige">
